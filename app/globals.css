@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --foreground: 0 0 0;
+    --background-start: 214 219 220;
+    --background-end: 255 255 255;
+    
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --foreground: 255 255 255;
+      --background-start: 0 0 0;
+      --background-end: 0 0 0;
+    }
+  }
+
+  * {
+    @apply border-gray-300;
+  }
+
+  body {
+    @apply text-gray-900 bg-gray-50 dark:text-white dark:bg-gray-900;
+    min-height: 100vh;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeSpeed;
+    
+    overflow-x: hidden;
+  }
+  
+  main > * {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+  
+  img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  *:focus-visible {
+    @apply outline-2 outline-primary-600 outline-offset-2;
+  }
+  
+  .card-optimized {
+    content-visibility: auto;
+    contain: layout style paint;
+  }
+}
+
+@layer utilities {
+  .transition-base {
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+  
+  .will-change-transform {
+    will-change: transform;
+  }
+  
+  .contain-layout {
+    contain: layout;
+  }
+  
+  .contain-paint {
+    contain: paint;
+  }
+  
+  .contain-strict {
+    contain: strict;
+  }
+}
+

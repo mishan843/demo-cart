@@ -1,0 +1,17 @@
+{
+  "name": "Payment Checkout",
+  "short_name": "Payment",
+  "description": "Secure payment checkout system",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0284c7",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["shopping", "finance"],
+  "lang": "en",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": []
+}
+
