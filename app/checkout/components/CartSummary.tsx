@@ -1,16 +1,29 @@
 'use client';
 
-import React, { useMemo, memo, useCallback } from 'react';
+import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import { useCartStore } from '@/store/cartStore';
 import { formatCurrency } from '@/lib/utils';
 
-const CartSummaryComponent: React.FC = () => {
-  const { items, updateQuantity, removeItem, getTotal } = useCartStore();
+export const CartSummary: React.FC = () => {
+  const store = useCartStore();
+  const { items, updateQuantity, removeItem } = store;
+  
+  const [, forceUpdate] = useState({});
+  
+  useEffect(() => {
+    const unsubscribe = useCartStore.subscribe(() => {
+      forceUpdate({});
+    });
+    return unsubscribe;
+  }, []);
 
-  const total = useMemo(() => getTotal(), [getTotal]);
-
-  const subtotal = useMemo(() => total, [total]);
-  const tax = useMemo(() => total * 0.1, [total]);
+  const subtotal = useMemo(() => 
+    items.reduce((total, item) => total + item.price * item.quantity, 0),
+    [items]
+  );
+  
+  const tax = useMemo(() => subtotal * 0.1, [subtotal]);
+  
   const finalTotal = useMemo(() => subtotal + tax, [subtotal, tax]);
 
   const handleUpdateQuantity = useCallback((id: string, quantity: number) => {
@@ -123,6 +136,3 @@ const CartSummaryComponent: React.FC = () => {
     </div>
   );
 };
-
-export const CartSummary = memo(CartSummaryComponent);
-

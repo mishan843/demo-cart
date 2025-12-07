@@ -21,17 +21,17 @@ const SuccessScreen = lazy(() =>
 );
 
 export default function CheckoutPage() {
-  const { items, getTotal } = useCartStore();
+  const { items } = useCartStore();
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [transactionId, setTransactionId] = useState('');
   const [cardNumber, setCardNumber] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
 
   const cartTotal = useMemo(() => {
-    const subtotal = getTotal();
+    const subtotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
     const tax = subtotal * 0.1;
     return subtotal + tax;
-  }, [getTotal]);
+  }, [items]);
 
   const handlePaymentSuccess = useCallback((txnId: string, cardNum: string) => {
     setTransactionId(txnId);
